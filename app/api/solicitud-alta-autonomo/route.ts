@@ -40,6 +40,8 @@ export async function POST(request: NextRequest) {
   const validation = validateAltaAutonomoSubmission(body)
   if (!validation.ok) {
     if (validation.code === "honeypot" || validation.code === "too_fast") {
+      // Sin datos personales: solo el motivo, para poder contar en los logs los envíos descartados.
+      console.warn("[alta-autonomo] envío descartado por antispam", { reason: validation.code })
       return honeypotSuccess()
     }
 

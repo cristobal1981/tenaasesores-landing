@@ -35,7 +35,7 @@ export const contactForm = {
       "Has enviado varias consultas recientemente. Espera un momento antes de volver a intentarlo.",
     honeypot: "No se ha podido enviar la consulta. Si eres una persona, inténtalo de nuevo.",
     duplicateLead:
-      "Ya hay una consulta reciente con este email. Te contactaremos en breve; si es urgente, llámanos por teléfono.",
+      "Ya teníamos una solicitud tuya de estos últimos días, así que hemos añadido esta información a la misma. Te contactaremos en breve; si es urgente, llámanos por teléfono.",
     webhookForbidden:
       "No hemos podido registrar tu solicitud ahora mismo. Inténtalo en unos minutos o contáctanos por teléfono.",
     genericError: "No se ha podido enviar la consulta. Inténtalo más tarde o llámanos por teléfono.",

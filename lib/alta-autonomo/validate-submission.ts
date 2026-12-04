@@ -1,4 +1,5 @@
 import { altaAutonomoFormContent, altaAutonomoMutuaOptions } from "@/content/alta-autonomo-form"
+import { isSubmittedTooFast } from "@/lib/forms/submit-timing"
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const POSTAL_CODE_RE = /^\d{5}$/
@@ -43,7 +44,7 @@ export type AltaAutonomoSubmissionPayload = {
   comentarios?: string
   privacidad?: boolean
   company?: string
-  formStartedAt?: number
+  formElapsedMs?: number
 }
 
 export type ValidatedAltaAutonomoSubmission = {
@@ -579,11 +580,7 @@ export function validateAltaAutonomoSubmission(
     return { ok: false, code: "honeypot" }
   }
 
-  const startedAt =
-    typeof input.formStartedAt === "number" && Number.isFinite(input.formStartedAt)
-      ? input.formStartedAt
-      : 0
-  if (startedAt > 0 && now - startedAt < altaAutonomoFormContent.limits.minSubmitDelayMs) {
+  if (isSubmittedTooFast(input.formElapsedMs, altaAutonomoFormContent.limits.minSubmitDelayMs)) {
     return { ok: false, code: "too_fast" }
   }
 

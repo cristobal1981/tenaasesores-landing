@@ -1,4 +1,5 @@
 import { contactForm } from "@/content/contact-form"
+import { isSubmittedTooFast } from "@/lib/forms/submit-timing"
 
 export type ContactInquiryPayload = {
   name: string
@@ -7,7 +8,7 @@ export type ContactInquiryPayload = {
   message: string
   privacyAccepted?: boolean
   company?: string
-  formStartedAt?: number
+  formElapsedMs?: number
 }
 
 export type ValidatedContactInquiry = {
@@ -54,20 +55,12 @@ export function isLikelyValidPhone(phoneRaw: string): boolean {
   return digitsOnly.length >= PHONE_DIGITS_MIN && digitsOnly.length <= PHONE_DIGITS_MAX
 }
 
-export function validateContactInquiry(
-  input: ContactInquiryPayload,
-  now = Date.now()
-): ContactValidationResult {
+export function validateContactInquiry(input: ContactInquiryPayload): ContactValidationResult {
   if (typeof input.company === "string" && input.company.trim().length > 0) {
     return { ok: false, code: "honeypot" }
   }
 
-  const startedAt =
-    typeof input.formStartedAt === "number" && Number.isFinite(input.formStartedAt)
-      ? input.formStartedAt
-      : 0
-
-  if (startedAt > 0 && now - startedAt < contactForm.limits.minSubmitDelayMs) {
+  if (isSubmittedTooFast(input.formElapsedMs, contactForm.limits.minSubmitDelayMs)) {
     return { ok: false, code: "too_fast" }
   }
 

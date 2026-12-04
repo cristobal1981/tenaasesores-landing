@@ -32,6 +32,7 @@ import { resolveFormApiErrorMessage, type FormApiPayload } from "@/lib/forms/for
 import { isLikelyValidPhone, isValidEmail } from "@/lib/contact/validate-inquiry"
 import { formExitMs, formStepEase } from "@/lib/forms/motion-tokens"
 import { cn } from "@/lib/utils"
+import { formElapsedSince, startFormTimer } from "@/lib/forms/submit-timing"
 
 const socialIcons = {
   LinkedIn: LinkedinIcon,
@@ -65,7 +66,7 @@ export function Contact() {
   const successFocusRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    formStartedAtRef.current = Date.now()
+    formStartedAtRef.current = startFormTimer()
     const timer = window.setTimeout(() => setFormReady(true), contactForm.limits.minSubmitDelayMs)
     return () => window.clearTimeout(timer)
   }, [])
@@ -142,7 +143,7 @@ export function Contact() {
         setIsSubmitting(true)
         await new Promise((resolve) => window.setTimeout(resolve, formSubmitStubDelayMs))
         setSuccessMessage(contactForm.success.body)
-        formStartedAtRef.current = Date.now()
+        formStartedAtRef.current = startFormTimer()
         setIsSubmitting(false)
         return
       }
@@ -178,7 +179,7 @@ export function Contact() {
             message,
             privacyAccepted,
             company,
-            formStartedAt: formStartedAtRef.current,
+            formElapsedMs: formElapsedSince(formStartedAtRef.current),
           }),
         })
 
@@ -205,7 +206,7 @@ export function Contact() {
         setMessage("")
         setPrivacyAccepted(false)
         setFieldErrors({})
-        formStartedAtRef.current = Date.now()
+        formStartedAtRef.current = startFormTimer()
       } catch {
         setErrorMessage(contactForm.messages.genericError)
       } finally {

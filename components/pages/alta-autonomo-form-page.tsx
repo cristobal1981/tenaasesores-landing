@@ -48,6 +48,7 @@ import type { OnboardingAddressCatalog } from "@/lib/alta-autonomo/onboarding-ca
 import { getCountryDisplayName } from "@/lib/alta-autonomo/country-display-names"
 import { formStepEase } from "@/lib/forms/motion-tokens"
 import { cn } from "@/lib/utils"
+import { formElapsedSince, startFormTimer } from "@/lib/forms/submit-timing"
 
 const TOTAL_STEPS = 4
 
@@ -301,7 +302,7 @@ export function AltaAutonomoFormPage({
   }, [token, initialEmail, defaultCountryId])
 
   useEffect(() => {
-    formStartedAtRef.current = Date.now()
+    formStartedAtRef.current = startFormTimer()
     const timer = window.setTimeout(
       () => setFormReady(true),
       altaAutonomoFormContent.limits.minSubmitDelayMs
@@ -680,10 +681,10 @@ export function AltaAutonomoFormPage({
       return
     }
 
-    // formStartedAt se añade aquí (event handler): las reglas de React prohíben leer refs en render.
+    // formElapsedMs se añade aquí (event handler): las reglas de React prohíben leer refs en render.
     const submission: AltaAutonomoSubmissionPayload = {
       ...payload,
-      formStartedAt: formStartedAtRef.current,
+      formElapsedMs: formElapsedSince(formStartedAtRef.current),
     }
 
     const issues = getAltaAutonomoValidationIssues(submission)
@@ -728,7 +729,7 @@ export function AltaAutonomoFormPage({
       setFieldErrors({})
       setSuccessMessage(apiPayload.message ?? altaAutonomoFormContent.success.body)
       clearAltaAutonomoFormDraft(token)
-      formStartedAtRef.current = Date.now()
+      formStartedAtRef.current = startFormTimer()
     } catch {
       setErrorMessage(altaAutonomoFormContent.messages.genericError)
     } finally {
