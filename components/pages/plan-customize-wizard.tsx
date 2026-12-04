@@ -47,6 +47,7 @@ import {
 import { formStepEase } from "@/lib/forms/motion-tokens"
 import { cn } from "@/lib/utils"
 import type { PresupuestoFlash } from "@/src/modules/leads/domain/presupuesto-flash"
+import { formElapsedSince, startFormTimer } from "@/lib/forms/submit-timing"
 
 const TOTAL_STEPS = 3
 
@@ -282,7 +283,7 @@ export function PlanCustomizeWizard({ audience, sectionTitleId }: PlanCustomizeW
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
 
   useEffect(() => {
-    formStartedAtRef.current = Date.now()
+    formStartedAtRef.current = startFormTimer()
     const timer = window.setTimeout(
       () => setFormReady(true),
       planCustomizeForm.limits.minSubmitDelayMs
@@ -418,14 +419,14 @@ export function PlanCustomizeWizard({ audience, sectionTitleId }: PlanCustomizeW
   const revealSuccess = useCallback((detail?: string) => {
     setSuccessMessage(detail ?? planCustomizeForm.success.body)
     resetWizard()
-    formStartedAtRef.current = Date.now()
+    formStartedAtRef.current = startFormTimer()
     scrollToSection()
   }, [resetWizard, scrollToSection])
 
   const revealPresupuesto = useCallback((leadId: number, data: PresupuestoFlash) => {
     setPresupuestoFlash({ leadId, data })
     resetWizard()
-    formStartedAtRef.current = Date.now()
+    formStartedAtRef.current = startFormTimer()
     scrollToSection()
   }, [resetWizard, scrollToSection])
 
@@ -506,7 +507,7 @@ export function PlanCustomizeWizard({ audience, sectionTitleId }: PlanCustomizeW
           notes,
           privacyAccepted,
           company,
-          formStartedAt: formStartedAtRef.current,
+          formElapsedMs: formElapsedSince(formStartedAtRef.current),
         }),
       })
 

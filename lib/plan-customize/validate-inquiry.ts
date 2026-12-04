@@ -1,6 +1,7 @@
 import { contactForm } from "@/content/contact-form"
 import { planCustomizeForm, type PlanCustomizeAudience, empresasEmployeeCountValidationMessage, empresasHasEmployeesValidationMessage } from "@/content/plan-customize-form"
 import { isLikelyValidPhone } from "@/lib/contact/validate-inquiry"
+import { isSubmittedTooFast } from "@/lib/forms/submit-timing"
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -24,7 +25,7 @@ export type PlanCustomizeInquiryPayload = {
   notes?: string
   privacyAccepted?: boolean
   company?: string
-  formStartedAt?: number
+  formElapsedMs?: number
 }
 
 export type ValidatedPlanCustomizeInquiry = {
@@ -186,20 +187,12 @@ export function getPlanCustomizeStepValidationError(
   return null
 }
 
-export function validatePlanCustomizeInquiry(
-  input: PlanCustomizeInquiryPayload,
-  now = Date.now()
-): PlanCustomizeValidationResult {
+export function validatePlanCustomizeInquiry(input: PlanCustomizeInquiryPayload): PlanCustomizeValidationResult {
   if (typeof input.company === "string" && input.company.trim().length > 0) {
     return { ok: false, code: "honeypot" }
   }
 
-  const startedAt =
-    typeof input.formStartedAt === "number" && Number.isFinite(input.formStartedAt)
-      ? input.formStartedAt
-      : 0
-
-  if (startedAt > 0 && now - startedAt < contactForm.limits.minSubmitDelayMs) {
+  if (isSubmittedTooFast(input.formElapsedMs, contactForm.limits.minSubmitDelayMs)) {
     return { ok: false, code: "too_fast" }
   }
 

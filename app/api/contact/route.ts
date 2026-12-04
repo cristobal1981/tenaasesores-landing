@@ -44,6 +44,8 @@ export async function POST(request: NextRequest) {
   const validation = validateContactInquiry(body)
   if (!validation.ok) {
     if (validation.code === "honeypot" || validation.code === "too_fast") {
+      // Sin datos personales: solo el motivo, para poder contar en los logs los envíos descartados.
+      console.warn("[contact] envío descartado por antispam", { reason: validation.code })
       return honeypotSuccess()
     }
 
@@ -79,6 +81,11 @@ export async function POST(request: NextRequest) {
     await submitContactInquiry(createOdooLeadGateway(), validation.data)
   } catch (error) {
     const deliveryError = toLeadDeliveryError(error, "contact")
+    if (deliveryError.code === "duplicate_lead") {
+      // n8n ya ha anotado el reintento en el lead que tenía de los últimos días: para el
+      // cliente es un envío correcto, no un error.
+      return json({ ok: true, duplicate: true, message: contactForm.messages.duplicateLead })
+    }
     return json(leadDeliveryJsonResponse(deliveryError), deliveryError.status)
   }
 
