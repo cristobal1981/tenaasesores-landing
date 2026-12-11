@@ -10,7 +10,8 @@ import {
   Search,
   type LucideIcon,
 } from "lucide-react"
-import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion"
+import { LazyMotion, domAnimation, m } from "framer-motion"
+import { usePrefersReducedMotion } from "@/lib/gsap/use-prefers-reduced-motion"
 import type { OdooModule, OdooPhase } from "@/content/odoo-implementation"
 import { cn } from "@/lib/utils"
 
@@ -49,7 +50,7 @@ type InterfaceMockupProps = {
 }
 
 export function OdooImplementationInterfaceMockup({ phase, className }: InterfaceMockupProps) {
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = usePrefersReducedMotion()
 
   return (
     <div

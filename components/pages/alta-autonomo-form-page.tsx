@@ -11,7 +11,8 @@ import {
   useState,
   type ReactNode,
 } from "react"
-import { LazyMotion, AnimatePresence, domAnimation, m, useReducedMotion } from "framer-motion"
+import { LazyMotion, AnimatePresence, domAnimation, m } from "framer-motion"
+import { usePrefersReducedMotion } from "@/lib/gsap/use-prefers-reduced-motion"
 import { ArrowRight } from "lucide-react"
 import { DarkFormField } from "@/components/forms/dark-form-field"
 import { FieldErrorText } from "@/components/forms/field-error-text"
@@ -195,7 +196,7 @@ export function AltaAutonomoFormPage({
   const honeypotId = useId()
   const formStartedAtRef = useRef(0)
   const successFocusRef = useRef<HTMLDivElement>(null)
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = usePrefersReducedMotion()
 
   const [step, setStep] = useState(1)
   const [nombre, setNombre] = useState("")

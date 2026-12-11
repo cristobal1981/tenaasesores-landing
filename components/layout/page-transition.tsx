@@ -1,28 +1,16 @@
 "use client"
 
-import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion"
+import { LazyMotion, domAnimation } from "framer-motion"
 import type { ReactNode } from "react"
 
-interface PageTransitionProps {
-  children: ReactNode
-}
-
-export function PageTransition({ children }: PageTransitionProps) {
-  const reducedMotion = useReducedMotion()
-
-  if (reducedMotion) {
-    return <>{children}</>
-  }
-
+/**
+ * Fundido solo con CSS: la página se ve aunque el JavaScript no haya cargado. El `LazyMotion` se
+ * queda porque hay componentes con `m.*` que dependen de él; no pinta nada en el DOM.
+ */
+export function PageTransition({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <LazyMotion features={domAnimation} strict>
-      <m.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-      >
-        {children}
-      </m.div>
+      <div className="motion-safe:animate-[page-fade_0.3s_ease]">{children}</div>
     </LazyMotion>
   )
 }

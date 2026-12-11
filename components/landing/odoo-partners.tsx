@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { Eye, ShieldCheck, Zap } from "lucide-react"
-import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion"
+import { LazyMotion, domAnimation, m } from "framer-motion"
 import { FadeIn } from "@/components/animations"
 import { TextLinkWithIcon } from "@/components/ui/text-link"
 import { odoo } from "@/content/site"
@@ -138,7 +138,6 @@ type OdooStepsProps = {
 }
 
 export function OdooSteps({ className }: OdooStepsProps) {
-  const reducedMotion = useReducedMotion()
 
   return (
     <div className={cn("mx-auto max-w-4xl", className)}>
@@ -152,8 +151,8 @@ export function OdooSteps({ className }: OdooStepsProps) {
         <m.ol
           className="relative flex flex-col gap-0 md:flex-row md:items-start md:justify-between"
           aria-label={odoo.stepsTitle}
-          initial={reducedMotion ? undefined : "hidden"}
-          whileInView={reducedMotion ? undefined : "visible"}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
           variants={{
             hidden: {},
@@ -166,19 +165,15 @@ export function OdooSteps({ className }: OdooStepsProps) {
             return (
               <m.li
                 key={step.title}
-                className="relative flex flex-1 flex-col items-center px-2 pb-10 text-center last:pb-0 md:pb-0"
-                variants={
-                  reducedMotion
-                    ? undefined
-                    : {
-                        hidden: { opacity: 0, y: 24 },
-                        visible: {
-                          opacity: 1,
-                          y: 0,
-                          transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] },
-                        },
-                      }
-                }
+                className="relative flex flex-1 flex-col items-center px-2 pb-10 text-center last:pb-0 motion-reduce:!transform-none motion-reduce:!opacity-100 md:pb-0"
+                variants={{
+                  hidden: { opacity: 0, y: 24 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] },
+                  },
+                }}
               >
                 {!isLast ? (
                   <>

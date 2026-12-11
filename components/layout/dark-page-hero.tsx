@@ -1,5 +1,4 @@
 import type { ReactNode } from "react"
-import { FadeIn } from "@/components/animations"
 import { SectionIntro } from "@/components/layout/section-intro"
 import { SectionShell } from "@/components/layout/section-shell"
 import { cn } from "@/lib/utils"
@@ -46,7 +45,13 @@ export function DarkPageHero({
         style={{ backgroundImage: darkHeroGradients[gradient] }}
       />
       <SectionShell>
-        <FadeIn className={cn("relative mx-auto max-w-3xl", isCenter && "text-center")}>
+        {/* Entrada solo con CSS: el titular no espera al JavaScript. */}
+        <div
+          className={cn(
+            "relative mx-auto max-w-3xl motion-safe:animate-[hero-rise_0.6s_ease]",
+            isCenter && "text-center",
+          )}
+        >
           <SectionIntro
             eyebrow={eyebrow}
             title={title}
@@ -57,7 +62,7 @@ export function DarkPageHero({
             size="page"
             className="max-w-none"
           />
-        </FadeIn>
+        </div>
       </SectionShell>
     </section>
   )

@@ -2,7 +2,8 @@
 
 import { useId } from "react"
 import { CheckCircle2 } from "lucide-react"
-import { m, useReducedMotion } from "framer-motion"
+import { m } from "framer-motion"
+import { usePrefersReducedMotion } from "@/lib/gsap/use-prefers-reduced-motion"
 
 const haloSpinDuration = 0.82
 const checkPopDelay = 0.68
@@ -14,7 +15,7 @@ type SuccessIconAnimatedProps = {
 }
 
 export function SuccessIconAnimated({ className }: SuccessIconAnimatedProps) {
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = usePrefersReducedMotion()
   const gradientId = useId().replace(/:/g, "")
 
   if (reducedMotion) {

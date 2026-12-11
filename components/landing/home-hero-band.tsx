@@ -3,7 +3,8 @@
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { ArrowRight } from "lucide-react"
-import { AnimatePresence, m, useReducedMotion } from "framer-motion"
+import { AnimatePresence, m } from "framer-motion"
+import { usePrefersReducedMotion } from "@/lib/gsap/use-prefers-reduced-motion"
 import { useHeroGsap } from "@/components/gsap/use-hero-gsap"
 import { HeroAmbient } from "@/components/landing/hero-ambient"
 import { SectionShell } from "@/components/layout/section-shell"
@@ -20,7 +21,7 @@ function measureRotatingWordWidth(node: HTMLElement | null) {
 export function HomeHeroBand() {
   const contentRef = useRef<HTMLDivElement>(null)
   const wordMeasureRefs = useRef<Array<HTMLSpanElement | null>>([])
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = usePrefersReducedMotion()
   const [activeWordIndex, setActiveWordIndex] = useState(0)
   const [wordWidths, setWordWidths] = useState<number[]>([])
   const activeWord = hero.title.rotatingWords[activeWordIndex]

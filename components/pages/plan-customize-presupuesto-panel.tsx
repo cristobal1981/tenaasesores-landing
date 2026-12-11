@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import { Zap } from "lucide-react"
-import { LazyMotion, AnimatePresence, domAnimation, m, useReducedMotion } from "framer-motion"
+import { LazyMotion, AnimatePresence, domAnimation, m } from "framer-motion"
+import { usePrefersReducedMotion } from "@/lib/gsap/use-prefers-reduced-motion"
 import { planCustomizeForm } from "@/content/plan-customize-form"
 import { FormStatusMessage } from "@/components/forms/form-status-message"
 import { MarketingButton } from "@/components/ui/marketing-button"
@@ -39,7 +40,7 @@ export function PlanCustomizePresupuestoPanel({
   onResolved,
   className,
 }: PlanCustomizePresupuestoPanelProps) {
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = usePrefersReducedMotion()
   const copy = planCustomizeForm.confirmarPresupuesto
 
   const [panelView, setPanelView] = useState<PanelView>({ view: "summary" })

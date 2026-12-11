@@ -1,7 +1,8 @@
 "use client"
 
 import { SuccessIconAnimated } from "@/components/forms/success-icon-animated"
-import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion"
+import { LazyMotion, domAnimation, m } from "framer-motion"
+import { usePrefersReducedMotion } from "@/lib/gsap/use-prefers-reduced-motion"
 
 const successFadeMs = 0.2
 const stepEase = [0.22, 1, 0.36, 1] as const
@@ -23,7 +24,7 @@ export function FormSubmissionSuccess({
   progressSegments = 1,
   className = "w-full",
 }: FormSubmissionSuccessProps) {
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = usePrefersReducedMotion()
   const segments = Math.max(1, progressSegments)
 
   return (

@@ -5,11 +5,18 @@ import {
   LazyMotion,
   domAnimation,
   m,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion"
+import { usePrefersReducedMotion } from "@/lib/gsap/use-prefers-reduced-motion"
 import type { ReactNode, CSSProperties, RefObject } from "react"
+import { cn } from "@/lib/utils"
+
+/**
+ * El servidor y el navegador pintan el mismo árbol. Ramificar según la preferencia rompía la
+ * hidratación; con "reducir movimiento" es el CSS quien anula el estado inicial.
+ */
+const stillWhenReducedMotion = "motion-reduce:!transform-none motion-reduce:!opacity-100"
 
 interface FadeInProps {
   children: ReactNode
@@ -26,7 +33,6 @@ export function FadeIn({
   direction = "up",
   duration = 0.6,
 }: FadeInProps) {
-  const reducedMotion = useReducedMotion()
   const directions = {
     up: { y: 40, x: 0 },
     down: { y: -40, x: 0 },
@@ -34,14 +40,10 @@ export function FadeIn({
     right: { x: -40, y: 0 },
   }
 
-  if (reducedMotion) {
-    return <div className={className}>{children}</div>
-  }
-
   return (
     <LazyMotion features={domAnimation} strict>
       <m.div
-        className={className}
+        className={cn(className, stillWhenReducedMotion)}
         initial={{
           opacity: 0,
           ...directions[direction],
@@ -75,16 +77,11 @@ export function StaggerContainer({
   className = "",
   staggerDelay = 0.1,
 }: StaggerContainerProps) {
-  const reducedMotion = useReducedMotion()
-
-  if (reducedMotion) {
-    return <div className={className}>{children}</div>
-  }
 
   return (
     <LazyMotion features={domAnimation} strict>
       <m.div
-        className={className}
+        className={cn(className, stillWhenReducedMotion)}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
@@ -111,16 +108,11 @@ export function StaggerItem({
   children: ReactNode
   className?: string
 }) {
-  const reducedMotion = useReducedMotion()
-
-  if (reducedMotion) {
-    return <div className={className}>{children}</div>
-  }
 
   return (
     <LazyMotion features={domAnimation} strict>
       <m.div
-        className={className}
+        className={cn(className, stillWhenReducedMotion)}
         variants={{
           hidden: { opacity: 0, y: 30 },
           visible: {
@@ -177,7 +169,7 @@ export function ParallaxImage({
   scrollTargetRef,
   speed = 0.25,
 }: ParallaxImageProps) {
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = usePrefersReducedMotion()
   const { scrollYProgress } = useScroll({
     target: scrollTargetRef,
     offset: ["start start", "end start"],
@@ -210,16 +202,11 @@ export function ScaleIn({
   className?: string
   delay?: number
 }) {
-  const reducedMotion = useReducedMotion()
-
-  if (reducedMotion) {
-    return <div className={className}>{children}</div>
-  }
 
   return (
     <LazyMotion features={domAnimation} strict>
       <m.div
-        className={className}
+        className={cn(className, stillWhenReducedMotion)}
         initial={{ opacity: 0, scale: 0.8 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, margin: "-100px" }}

@@ -2,7 +2,8 @@
 
 import Link from "next/link"
 import { useCallback, useEffect, useId, useRef, useState } from "react"
-import { LazyMotion, AnimatePresence, domAnimation, m, useReducedMotion } from "framer-motion"
+import { LazyMotion, AnimatePresence, domAnimation, m } from "framer-motion"
+import { usePrefersReducedMotion } from "@/lib/gsap/use-prefers-reduced-motion"
 import { HoneypotField } from "@/components/forms/honeypot-field"
 import { FieldErrorText } from "@/components/forms/field-error-text"
 import { ContactChannelCard } from "@/components/landing/contact-channel-card"
@@ -49,7 +50,7 @@ const CONTACT_FIELD_DOM_ID: Record<string, string> = {
 
 export function Contact() {
   const sectionRef = useRef<HTMLElement>(null)
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = usePrefersReducedMotion()
   const honeypotId = useId()
   const formStartedAtRef = useRef(0)
   const [name, setName] = useState("")

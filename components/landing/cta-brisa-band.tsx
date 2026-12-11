@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { m, useReducedMotion } from "framer-motion"
+import { m } from "framer-motion"
 import { SectionShell } from "@/components/layout/section-shell"
 import { MarketingButton } from "@/components/ui/marketing-button"
 import { contactHref } from "@/content/site"
@@ -24,14 +24,13 @@ export function CtaBrisaBand({
   href = contactHref,
 }: CtaBrisaBandProps) {
   const headingId = "cta-brisa-heading"
-  const reducedMotion = useReducedMotion()
 
   return (
     <section className="section-cta-brisa" aria-labelledby={headingId}>
       <SectionShell className="flex flex-col justify-center py-16 md:py-20">
         <m.div
-          className="mx-auto max-w-4xl text-center"
-          initial={reducedMotion ? false : { opacity: 0, y: 40, scale: 0.98 }}
+          className="mx-auto max-w-4xl text-center motion-reduce:!transform-none motion-reduce:!opacity-100"
+          initial={{ opacity: 0, y: 40, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}

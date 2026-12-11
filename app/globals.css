@@ -539,6 +539,19 @@
   }
 }
 
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
 @keyframes float {
   0%,
   100% {
