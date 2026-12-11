@@ -160,6 +160,17 @@ export function Services() {
             </m.article>
           ))}
         </div>
+
+        <div className="mt-10 flex flex-col items-center gap-3 text-center text-sm">
+          <p className="text-muted-on-dark">{services.homeLocalNote.lead}</p>
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
+            {services.homeLocalNote.links.map((link) => (
+              <TextLinkWithIcon key={link.href} href={link.href} className="font-semibold">
+                {link.label}
+              </TextLinkWithIcon>
+            ))}
+          </div>
+        </div>
       </SectionShell>
     </section>
   )

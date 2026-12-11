@@ -316,6 +316,13 @@ export const services = {
     "Respuesta rápida y con contexto.",
     "Tecnología solo cuando simplifica.",
   ],
+  homeLocalNote: {
+    lead: "¿Tu negocio está en Canarias?",
+    links: [
+      { label: "Asesoría contable y fiscal en Tenerife", href: "/asesoria-contable-tenerife" },
+      { label: "Fiscalidad canaria (IGIC, REF y ZEC)", href: "/fiscalidad-canaria" },
+    ],
+  },
   pageIntro: {
     badge: "Servicios",
     title: ["Servicios y", "propuesta de valor"],
@@ -369,6 +376,7 @@ export const services = {
           title: "Fiscalidad canaria (IGIC, REF, ZEC)",
           description: "El IGIC, el REF y la Zona Especial Canaria tienen su propia página, con todos los detalles.",
           href: "/fiscalidad-canaria",
+          linkLabel: "Ver fiscalidad canaria",
         },
       ],
       benefits: [
@@ -383,6 +391,11 @@ export const services = {
       title: "Gestión contable",
       intro:
         "Apoyo contable y fiscal para pymes: llevamos el registro, los informes financieros y el cumplimiento normativo al día, para que puedas centrarte en el negocio.",
+      localNote: {
+        lead: "Si tu empresa está en la isla, te atendemos en persona.",
+        label: "Asesoría contable en Tenerife",
+        href: "/asesoria-contable-tenerife",
+      },
       sections: [
         {
           title: "Registro y organización contable",

@@ -163,6 +163,14 @@ export function ServicesPage() {
                   <h2 className="text-3xl font-bold text-on-dark sm:text-4xl">{service.title}</h2>
                 </div>
                 <p className="text-lg leading-relaxed text-muted-on-dark">{service.intro}</p>
+                {"localNote" in service ? (
+                  <div className="mt-3 text-sm">
+                    <p className="text-muted-on-dark">{service.localNote.lead}</p>
+                    <TextLinkWithIcon href={service.localNote.href} className="mt-2 font-semibold">
+                      {service.localNote.label}
+                    </TextLinkWithIcon>
+                  </div>
+                ) : null}
               </div>
 
               <StaggerContainer
@@ -177,7 +185,7 @@ export function ServicesPage() {
                     </p>
                     {"href" in block ? (
                       <TextLinkWithIcon href={block.href} className="mt-2 text-sm">
-                        Ver más
+                        {block.linkLabel}
                       </TextLinkWithIcon>
                     ) : null}
                   </StaggerItem>
