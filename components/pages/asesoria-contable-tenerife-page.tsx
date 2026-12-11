@@ -93,31 +93,37 @@ export function AsesoriaContableTenerifePage() {
 
       <section className="border-t border-agua/30 bg-background py-16 md:py-24">
         <SectionShell>
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-            <FadeIn>
-              <MarketingSectionHeading
-                badge={services.badge}
-                title={services.title}
-                subtitle={services.description}
-                align="left"
-                size="compact"
-                className="mb-4 max-w-xl"
-              />
-              <TextLinkWithIcon href={services.cta.href}>{services.cta.label}</TextLinkWithIcon>
-            </FadeIn>
+          <FadeIn>
+            <MarketingSectionHeading
+              badge={services.badge}
+              title={services.title}
+              subtitle={services.description}
+              align="left"
+              size="compact"
+              className="mb-10 max-w-2xl"
+            />
+            <div className="mb-8 grid gap-8 md:grid-cols-3 md:gap-10">
+              {services.items.map((item) => (
+                <div key={item.title}>
+                  <h3 className="mb-2 text-base font-semibold text-on-dark">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-on-dark">{item.description}</p>
+                </div>
+              ))}
+            </div>
+            <TextLinkWithIcon href={services.cta.href}>{services.cta.label}</TextLinkWithIcon>
+          </FadeIn>
 
-            <FadeIn>
-              <MarketingSectionHeading
-                badge={whyLocal.badge}
-                title={whyLocal.title}
-                subtitle={whyLocal.description}
-                align="left"
-                size="compact"
-                className="mb-4 max-w-xl"
-              />
-              <TextLinkWithIcon href={whyLocal.cta.href}>{whyLocal.cta.label}</TextLinkWithIcon>
-            </FadeIn>
-          </div>
+          <FadeIn className="mt-14 border-t border-agua/15 pt-14">
+            <MarketingSectionHeading
+              badge={whyLocal.badge}
+              title={whyLocal.title}
+              subtitle={whyLocal.description}
+              align="left"
+              size="compact"
+              className="mb-4 max-w-2xl"
+            />
+            <TextLinkWithIcon href={whyLocal.cta.href}>{whyLocal.cta.label}</TextLinkWithIcon>
+          </FadeIn>
         </SectionShell>
       </section>
 
