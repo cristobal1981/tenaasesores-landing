@@ -25,6 +25,13 @@ function allowedOrigins(): Set<string> {
     if (normalized) origins.add(normalized)
   }
 
+  // Cada despliegue de preview tiene su propia dirección; Vercel la expone sin protocolo.
+  if (process.env.VERCEL_ENV === "preview") {
+    for (const host of [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]) {
+      if (host) origins.add(`https://${host}`)
+    }
+  }
+
   if (process.env.NODE_ENV !== "production") {
     origins.add("http://localhost:3000")
     origins.add("http://127.0.0.1:3000")
