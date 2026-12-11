@@ -67,6 +67,16 @@ export function isValidAnnualRevenueInput(raw: string): boolean {
   return Number.isFinite(value) && value > 0
 }
 
+/** Quien está empezando (sin alta o de nueva constitución) puede no facturar todavía. */
+export function isStartingBusiness(
+  audience: PlanCustomizeAudience,
+  values: { isRegisteredAutonomo: string; isNewConstitution: string },
+): boolean {
+  return audience === "autonomos"
+    ? values.isRegisteredAutonomo === "no"
+    : values.isNewConstitution === "yes"
+}
+
 function parseYesNo(value: unknown): YesNoValue | null {
   return value === "yes" || value === "no" ? value : null
 }
@@ -146,7 +156,9 @@ export function getPlanCustomizeStepValidationError(
         }
       }
     }
-    if (!isValidAnnualRevenueInput(values.annualRevenue)) {
+    const noRevenueYet =
+      isStartingBusiness(audience, values) && /^0*$/.test(values.annualRevenue.trim())
+    if (!noRevenueYet && !isValidAnnualRevenueInput(values.annualRevenue)) {
       return { field: "annualRevenue", message: planCustomizeForm.validation.revenue }
     }
     return null
@@ -271,7 +283,8 @@ export function validatePlanCustomizeInquiry(input: PlanCustomizeInquiryPayload)
       isNewConstitution,
       hasEmployees,
       employeeCount,
-      annualRevenue: stepValues.annualRevenue.replace(/\D/g, ""),
+      // "0" mantiene la línea de facturación que n8n lee para elegir el tramo del presupuesto.
+      annualRevenue: stepValues.annualRevenue.replace(/\D/g, "") || "0",
       services,
       activity: stepValues.activity.trim(),
       taxRegion: parseTaxRegion(stepValues.taxRegion)!,

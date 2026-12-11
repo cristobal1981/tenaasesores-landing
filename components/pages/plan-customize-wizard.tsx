@@ -10,10 +10,12 @@ import {
   useState,
   type ReactNode,
 } from "react"
-import { LazyMotion, AnimatePresence, domAnimation, m, useReducedMotion } from "framer-motion"
+import { LazyMotion, AnimatePresence, domAnimation, m } from "framer-motion"
+import { usePrefersReducedMotion } from "@/lib/gsap/use-prefers-reduced-motion"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import {
+  planCallForm,
   planCustomizeForm,
   planCustomizeTaxRegions,
   planCustomizeYesNo,
@@ -42,6 +44,7 @@ import {
 } from "@/lib/plan-customize/rate-limit"
 import {
   getPlanCustomizeStepValidationError,
+  isStartingBusiness,
   type PlanCustomizeFieldKey,
 } from "@/lib/plan-customize/validate-inquiry"
 import { formStepEase } from "@/lib/forms/motion-tokens"
@@ -176,6 +179,8 @@ function SegmentedChoice({
 type PlanCustomizeWizardProps = {
   audience: PlanCustomizeAudience
   sectionTitleId: string
+  /** Salida a la vía corta, visible en todos los pasos. */
+  onRequestCall?: () => void
 }
 
 function formatProgressLabel(current: number) {
@@ -249,12 +254,12 @@ function PlanStepTransition({
   )
 }
 
-export function PlanCustomizeWizard({ audience, sectionTitleId }: PlanCustomizeWizardProps) {
+export function PlanCustomizeWizard({ audience, sectionTitleId, onRequestCall }: PlanCustomizeWizardProps) {
   const panelId = useId()
   const stepLiveId = useId()
   const honeypotId = useId()
   const formStartedAtRef = useRef(0)
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = usePrefersReducedMotion()
 
   const [step, setStep] = useState(1)
   const [company, setCompany] = useState("")
@@ -545,14 +550,15 @@ export function PlanCustomizeWizard({ audience, sectionTitleId }: PlanCustomizeW
   const stepErrorId = stepError ? `${panelId}-form-error` : undefined
 
   const renderRevenueInput = () => {
+    const starting = isStartingBusiness(audience, formValues)
     const revenueInvalid = Boolean(fieldErrors.annualRevenue)
     return (
       <div className="max-w-xs">
-        <FieldLabel htmlFor={`${panelId}-revenue`} required>
+        <FieldLabel htmlFor={`${panelId}-revenue`} required={!starting}>
           {planCustomizeForm.step1.revenueLabel}
         </FieldLabel>
         <p id={`${panelId}-revenue-hint`} className="mb-2 text-xs text-muted-on-dark">
-          {planCustomizeForm.step1.revenueHint}
+          {starting ? planCallForm.startingRevenueHint : planCustomizeForm.step1.revenueHint}
         </p>
         <div
           className={cn(
@@ -947,6 +953,7 @@ export function PlanCustomizeWizard({ audience, sectionTitleId }: PlanCustomizeW
               {planCustomizeForm.step3.privacyLabel}{" "}
               <Link
                 href="/privacidad"
+                target="_blank"
                 className="text-primary underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 (política de privacidad)
@@ -1018,12 +1025,24 @@ export function PlanCustomizeWizard({ audience, sectionTitleId }: PlanCustomizeW
                 value={company}
                 onChange={setCompany}
               />
+              {onRequestCall ? (
+                <p className="-mt-4 mb-5 text-sm text-muted-on-dark">
+                  {planCallForm.prompt}{" "}
+                  <button
+                    type="button"
+                    onClick={onRequestCall}
+                    className="group inline-flex min-h-11 cursor-pointer items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  >
+                    {planCallForm.submit}
+                    <ArrowRight
+                      aria-hidden
+                      className="size-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                    />
+                  </button>
+                </p>
+              ) : null}
               <div className="mb-5 w-full">
-                <p
-                  id={stepLiveId}
-                  className="mb-1.5 text-xs font-medium tracking-wide text-primary uppercase"
-                  aria-live="polite"
-                >
+                <p id={stepLiveId} className="sr-only" aria-live="polite">
                   {formatProgressLabel(step)}
                 </p>
 
@@ -1046,6 +1065,19 @@ export function PlanCustomizeWizard({ audience, sectionTitleId }: PlanCustomizeW
                     />
                   ))}
                 </div>
+                <ol className="mt-2 flex w-full gap-1.5" aria-hidden>
+                  {planCustomizeForm.steps.names.map((label, index) => (
+                    <li
+                      key={label}
+                      className={cn(
+                        "flex-1 text-xs font-semibold",
+                        index + 1 === step ? "text-primary" : "text-muted-on-dark",
+                      )}
+                    >
+                      {label}
+                    </li>
+                  ))}
+                </ol>
               </div>
 
               <PlanStepTransition step={step} reducedMotion={reducedMotion}>

@@ -76,7 +76,9 @@ export function formatPlanCustomizeLeadDescription(
   }
 
   lines.push(
-    `- ${planCustomizeForm.step1.revenueLabel}: ${formatEuroAmount(inquiry.annualRevenue)}`
+    `- ${planCustomizeForm.step1.revenueLabel}: ${formatEuroAmount(inquiry.annualRevenue)}${
+      Number(inquiry.annualRevenue) === 0 ? " (aún sin facturación)" : ""
+    }`
   )
   lines.push("")
   lines.push(planCustomizeForm.step2.servicesLabel + ":")

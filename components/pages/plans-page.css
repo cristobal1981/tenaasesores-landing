@@ -1,0 +1,72 @@
+/* Panel en verde agua para que no se funda con el fondo ni lo tape la tarjeta destacada.
+   --agua se aclara aquí dentro: los bordes y pistas se ven sin perder selección, foco ni error. */
+[data-plan-form] {
+  --agua: #7cc4bc;
+  background: linear-gradient(165deg, #053c3d 0%, #052f35 55%, #052a32 100%);
+  border-color: color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+/* Las opciones llevan su círculo, como las casillas: el verde lleno queda para las acciones. */
+[data-plan-form] [role="radio"] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding-inline: 0.75rem;
+  text-align: left;
+}
+[data-plan-form] [role="radio"]::before {
+  content: "";
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid color-mix(in srgb, var(--on-dark) 55%, transparent);
+  border-radius: 9999px;
+}
+[data-plan-form] [role="radio"][aria-checked="true"] {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+[data-plan-form] [role="radio"][aria-checked="true"]::before {
+  border-color: var(--primary);
+  background: radial-gradient(circle, var(--primary) 0 45%, transparent 50%);
+}
+[data-plan-form] [role="group"] label:has(input:checked) {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+/* Escala del formulario de plan, igual que la de contacto y cómoda para el dedo. */
+[data-plan-form] header h2 {
+  font-family: var(--font-host-grotesk), system-ui, sans-serif;
+  font-size: clamp(1.25rem, 5.4vw, 1.5rem);
+  line-height: 1.25;
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--on-dark);
+}
+[data-plan-form] fieldset > legend { font-size: 1.0625rem; margin-bottom: 0.25rem; }
+[data-plan-form] [role="radiogroup"] { max-width: none; }
+[data-plan-form] fieldset .max-w-xs { max-width: none; }
+[data-plan-form] input:not([type="checkbox"]) { min-height: 3rem; }
+[data-plan-form] input[type="checkbox"] { width: 1.25rem; height: 1.25rem; }
+
+/* Paso 1: las dos preguntas de sí/no en paralelo cuando hay sitio. */
+@media (min-width: 640px) {
+  [data-plan-form] fieldset:has(input[inputmode="numeric"]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+    row-gap: 1.25rem;
+    align-items: start;
+  }
+  [data-plan-form] fieldset:has(input[inputmode="numeric"]) > * { margin: 0; min-width: 0; }
+  [data-plan-form] fieldset:has(input[inputmode="numeric"]) > p,
+  [data-plan-form] fieldset:has(input[inputmode="numeric"]) > :last-child { grid-column: 1 / -1; }
+}
+
+/* Botón principal a todo el ancho, como en contacto. */
+[data-plan-form] form > .mt-6.flex > :last-child { flex: 1; }
+[data-plan-form] form > .mt-6.flex > :last-child button,
+[data-plan-form] form > .mt-6.flex > button:last-child { width: 100%; min-height: 3rem; }

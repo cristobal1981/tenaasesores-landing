@@ -280,26 +280,149 @@ const empresasTiers = [
   },
 ] as const
 
+export type PlanYearArea = {
+  title: string
+  tone: "contable" | "fiscal" | "laboral"
+  /** Solo en algunos casos: se dibuja como línea discontinua. */
+  optional?: boolean
+  /** Meses con plazo (0 = enero), dibujados como bloques sueltos. Sin esto, la banda es continua. */
+  deadlines?: readonly number[]
+  /** Un [título, explicación] por mes, de enero a diciembre. */
+  months: readonly (readonly [string, string])[]
+}
+
+export const planYear = {
+  badge: "Tu año con nosotros",
+  hint: "Elige un mes y mira qué nos toca hacer.",
+  thisMonth: "Este mes",
+  months: [
+    "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+    "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
+  ],
+} as const
+
+// Borrador del calendario: lo tiene que validar el equipo fiscal y laboral.
+const payrollMonths = [
+  ["Nuevas bases de cotización", "Actualizamos las nóminas con los tipos y tablas del año."],
+  ["Certificados de retenciones", "Cada persona de la plantilla recibe el suyo para la Renta."],
+  ["Contratos y convenio", "Repasamos vencimientos, categorías y subidas pendientes."],
+  ["Atrasos de convenio", "Si hay tablas nuevas, calculamos las diferencias."],
+  ["Plan de vacaciones", "Turnos y sustituciones decididos antes del verano."],
+  ["Paga extra de verano", "Según convenio, junto a las nóminas del mes."],
+  ["Contratos de verano", "Altas, sustituciones y trámites con la Seguridad Social."],
+  ["Nóminas en vacaciones", "Las nóminas y los seguros sociales no paran en agosto."],
+  ["Fin de contratos de verano", "Bajas, finiquitos y certificados de empresa."],
+  ["Costes de personal", "Comparamos lo gastado con lo previsto para el año."],
+  ["Preparar la paga de Navidad", "Sabiendo el importe antes, la tesorería no se resiente."],
+  ["Paga extra y calendario laboral", "Más las fiestas y los horarios del año que viene."],
+] as const
+
+const companyBooks = [
+  ["Cierre del año anterior", "Cuadramos bancos, saldos e inventario del ejercicio."],
+  ["Cuadre con clientes y proveedores", "Confirmamos saldos antes de declarar las operaciones del año."],
+  ["Cuentas anuales", "Se formulan antes del 31 de marzo: balance, resultados y memoria."],
+  ["Libros al Registro Mercantil", "Legalizamos los libros contables antes del 30 de abril."],
+  ["Informe del primer cuatrimestre", "Ventas, gastos y tesorería frente al año anterior."],
+  ["Aprobación de cuentas", "La junta tiene que aprobarlas antes del 30 de junio."],
+  ["Depósito de cuentas", "En el Registro Mercantil, en el mes siguiente a aprobarlas."],
+  ["Cobros y pagos pendientes", "Repasamos las facturas sin cobrar para llegar al día a septiembre."],
+  ["Previsión de cierre", "Con ocho meses cerrados, calculamos cómo acabará el año."],
+  ["Informe del tercer trimestre", "Márgenes y tesorería para decidir antes de diciembre."],
+  ["Preparar el cierre", "Amortizaciones, saldos dudosos y gastos por revisar."],
+  ["Cierre del ejercicio", "Inventario, conciliaciones y asientos de fin de año."],
+] as const
+
+const companyTaxes = [
+  ["4.º trimestre y resúmenes anuales", "IGIC o IVA y retenciones, con sus declaraciones del año."],
+  ["Operaciones con terceros", "Declaración anual de clientes y proveedores de más de 3.005,06 €."],
+  ["Borrador de Sociedades", "Primera estimación del impuesto a partir de las cuentas."],
+  ["1.er trimestre y pago fraccionado", "Trimestrales y adelanto de Sociedades, hasta el día 20."],
+  ["Deducciones del ejercicio", "RIC, inversiones e I+D+i: revisamos qué puedes aplicar."],
+  ["Preparar Sociedades", "Cerramos ajustes y documentación antes de presentar."],
+  ["Sociedades y 2.º trimestre", "Sociedades hasta el día 25 y los trimestrales hasta el 20."],
+  ["Notificaciones al día", "Hacienda también notifica en agosto: las seguimos por ti."],
+  ["Previsión de impuestos", "Cuánto vas a pagar y qué margen queda hasta diciembre."],
+  ["3.er trimestre y pago fraccionado", "Trimestrales y adelanto de Sociedades, hasta el día 20."],
+  ["Operaciones vinculadas", "El modelo 232, si tu empresa está obligada a presentarlo."],
+  ["Último pago fraccionado", "Y las decisiones de fin de año: inversiones y RIC."],
+] as const
+
+const freelanceBooks = [
+  ["Cierre de tus libros", "Ingresos y gastos del año anterior, cuadrados."],
+  ["Clientes y proveedores", "Comprobamos importes antes de declarar las operaciones del año."],
+  ["Datos para tu Renta", "Amortizaciones y gastos deducibles, ordenados."],
+  ["Libros del 1.er trimestre", "Facturas emitidas y recibidas, listas para declarar."],
+  ["Gastos deducibles", "Qué te puedes deducir y qué falta justificar."],
+  ["Balance de medio año", "Cuánto llevas facturado y cuánto te queda de beneficio."],
+  ["Libros del 2.º trimestre", "Todo registrado antes de presentar."],
+  ["Facturas por cobrar", "Un repaso para reclamar lo que sigue pendiente."],
+  ["Previsión de beneficio", "Con ocho meses, calculamos cómo vas a acabar el año."],
+  ["Libros del 3.er trimestre", "Cerrados para presentar y ver cómo vas."],
+  ["Compras antes de fin de año", "Si vas a invertir, vemos si conviene hacerlo ya."],
+  ["Cierre del año", "Últimas facturas y conciliación del banco."],
+] as const
+
+const freelanceTaxes = [
+  ["4.º trimestre y resúmenes anuales", "IRPF e IGIC o IVA, antes de que acabe enero."],
+  ["Operaciones con terceros", "Si con un cliente o proveedor pasas de 3.005,06 € al año."],
+  ["Tus datos fiscales", "Qué tiene Hacienda de ti, antes de que abra la Renta."],
+  ["Modelos del 1.er trimestre", "IRPF e IGIC o IVA, hasta el día 20. Y se abre la Renta."],
+  ["Campaña de la Renta", "Abierta hasta junio. Pregúntanos si tu plan la incluye."],
+  ["Último mes de la Renta", "El plazo para presentarla termina el día 30."],
+  ["Modelos del 2.º trimestre", "IRPF e IGIC o IVA, hasta el día 20."],
+  ["Sin plazos trimestrales", "Buen momento para reunir las facturas del verano."],
+  ["Cuánto te va a salir", "Estimamos tu IRPF del año para que no haya sustos."],
+  ["Modelos del 3.er trimestre", "IRPF e IGIC o IVA, hasta el día 20."],
+  ["Planificar antes de cerrar", "Inversiones, aportaciones o RIC se deciden ahora."],
+  ["Últimos ajustes del año", "Facturas y gastos en su sitio antes del día 31."],
+] as const
+
 export const plansByAudience = {
   autonomos: {
     ...plansBase,
     title: ["Plan para autónomos", "sin complicaciones"],
     subtitle:
-      "Contabilidad mensual para autónomos con precio claro: plan Base fijo, o personalizado si tu operativa no encaja en un paquete estándar. Es la opción que solemos recomendar en ese caso.",
+      "Asesoría en Tenerife para autónomos: contabilidad mensual y fiscalidad con precio claro. Plan Base desde 55 €/mes, o personalizado si tu operativa no encaja.",
     tiers: autonomosTiers,
     customizeFormAnchor: "personalizar-plan",
     planNote:
       "El plan Base empieza desde 55 €/mes como referencia orientativa. El plan personalizado se adapta mejor si tu caso no encaja en un paquete fijo.",
+    support: {
+      title: "Apoyo contable y fiscal para autónomos",
+      areas: [
+        { title: "Contabilidad", tone: "contable", months: freelanceBooks },
+        { title: "Fiscalidad", tone: "fiscal", deadlines: [0, 1, 3, 6, 9], months: freelanceTaxes },
+        { title: "Laboral, si tienes personal", tone: "laboral", optional: true, months: payrollMonths },
+      ] satisfies PlanYearArea[],
+      links: [
+        { label: "Gestión contable", href: "/servicios#contable" },
+        { label: "Fiscalidad canaria", href: "/fiscalidad-canaria" },
+        { label: "Asesoría contable en Tenerife", href: "/asesoria-contable-tenerife" },
+      ],
+    },
   },
   empresas: {
     ...plansBase,
     title: ["Plan para empresas", "con visión de crecimiento"],
     subtitle:
-      "Cada empresa es única. Diseñamos contabilidad, fiscal, laboral y tecnología a tu medida, con condiciones claras desde el primer día.",
+      "Asesoría en Tenerife para empresas y pymes: contabilidad mensual y apoyo fiscal a tu medida, con condiciones claras desde el primer día.",
     tiers: empresasTiers,
     customizeFormAnchor: "personalizar-plan",
     planNote:
       "Los planes para empresas empiezan desde 150 €/mes como referencia orientativa. La propuesta final depende de tu actividad, equipo y alcance.",
+    support: {
+      title: "Apoyo contable y fiscal para pymes",
+      areas: [
+        { title: "Contabilidad", tone: "contable", months: companyBooks },
+        { title: "Fiscalidad", tone: "fiscal", deadlines: [0, 1, 3, 6, 9, 11], months: companyTaxes },
+        { title: "Laboral", tone: "laboral", months: payrollMonths },
+      ] satisfies PlanYearArea[],
+      links: [
+        { label: "Gestión contable", href: "/servicios#contable" },
+        { label: "Gestión fiscal", href: "/servicios#fiscal" },
+        { label: "Fiscalidad canaria", href: "/fiscalidad-canaria" },
+      ],
+    },
   },
 } as const
 

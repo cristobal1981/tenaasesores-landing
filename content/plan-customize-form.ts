@@ -31,6 +31,7 @@ export const planCustomizeForm = {
     back: "Anterior",
     submit: "Enviar solicitud",
     sending: "Enviando…",
+    names: ["Situación", "Servicios", "Tus datos"],
   },
   step1: {
     title: "Tu situación",
@@ -240,3 +241,22 @@ export function empresasEmployeeCountValidationMessage(isNewConstitution: string
     ? planCustomizeForm.validation.employeeCountFuture
     : planCustomizeForm.validation.employeeCount
 }
+
+/** Vía corta de las páginas de planes. */
+export const planCallForm = {
+  fixedLead: "Déjanos tus datos y te llamamos para empezar.",
+  customTitle: "Te llamamos",
+  customLead: "Sin cuestionario: nos cuentas lo que necesitas por teléfono.",
+  nameLabel: "Nombre",
+  phoneLabel: "Teléfono",
+  emailLabel: "Email",
+  submit: "Que me llamen",
+  privacyPrefix: "Acepto la",
+  privacyLink: "política de privacidad",
+  prompt: "¿Prefieres hablarlo?",
+  callUs: "Llámanos:",
+  startingRevenueHint: "Si aún no facturas, déjalo en blanco.",
+  back: "Volver al presupuesto",
+  message: "Quiero que me llamen. Me interesa el plan {plan} para {audience}.",
+  response: "Respondemos en menos de 24 h laborables.",
+} as const
