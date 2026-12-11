@@ -128,6 +128,13 @@ export function HomeHeroBand() {
                   )}
                 </m.span>
               </span>
+              {/* Solo para lectores y buscadores: las palabras que no se están mostrando. */}
+              <span className="sr-only">
+                {", "}
+                {hero.title.rotatingWords
+                  .filter((word) => word !== (reducedMotion ? hero.title.rotatingWords[0] : activeWord))
+                  .join(" y ")}
+              </span>
             </h1>
 
             {/* Width-measurement clones for the rotating word, kept out of the <h1> so
