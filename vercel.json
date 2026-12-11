@@ -2,12 +2,12 @@
   "redirects": [
     {
       "source": "/appointment",
-      "destination": "/",
+      "destination": "/contacto",
       "permanent": true
     },
     {
       "source": "/planes",
-      "destination": "/",
+      "destination": "/plan-autonomos",
       "permanent": true
     },
     {
