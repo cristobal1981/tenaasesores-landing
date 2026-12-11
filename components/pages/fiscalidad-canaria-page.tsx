@@ -1,6 +1,6 @@
 "use client"
 
-import { BadgeCheck, FileText, Package, PiggyBank, type LucideIcon } from "lucide-react"
+import { BadgeCheck, Factory, FileText, FlaskConical, Landmark, Package, PiggyBank, Store, TrendingUp, type LucideIcon } from "lucide-react"
 import { CtaBrisaBand } from "@/components/landing/cta-brisa-band"
 import { DarkPageHero } from "@/components/layout/dark-page-hero"
 import { FaqAccordionList } from "@/components/faq/faq-accordion-list"
@@ -11,13 +11,14 @@ import { TextLinkWithIcon } from "@/components/ui/text-link"
 import { fiscalidadCanaria } from "@/content/fiscalidad-canaria"
 import { faqSections } from "@/content/faq"
 
-const topicIcons: readonly LucideIcon[] = [FileText, PiggyBank, Package, BadgeCheck]
+const topicIcons: readonly LucideIcon[] = [FileText, Store, Landmark, Package]
+const incentiveIcons: readonly LucideIcon[] = [BadgeCheck, PiggyBank, Factory, TrendingUp]
 
 // Sección "servicios" definida en content/faq.ts — garantizada por contenido interno.
 const fiscalFaqSection = faqSections.find((section) => section.slug === "servicios")!
 
 export function FiscalidadCanariaPage() {
-  const { hero, intro, topics, cta } = fiscalidadCanaria
+  const { hero, intro, topics, incentives, cta } = fiscalidadCanaria
 
   return (
     <main className="min-h-screen bg-background">
@@ -90,6 +91,58 @@ export function FiscalidadCanariaPage() {
               )
             })}
           </StaggerContainer>
+        </SectionShell>
+      </section>
+
+      <section className="border-t border-agua/30 bg-background py-16 md:py-24">
+        <SectionShell>
+          <MarketingSectionHeading
+            badge={incentives.badge}
+            title={incentives.title}
+            size="compact"
+            className="mb-14 max-w-3xl"
+          />
+
+          <StaggerContainer
+            className="grid grid-cols-1 gap-10 sm:grid-cols-2"
+            staggerDelay={0.08}
+          >
+            {incentives.items.map((item, index) => {
+              const Icon = incentiveIcons[index]
+              return (
+                <StaggerItem key={item.title}>
+                  <h3 className="mb-2 flex items-start gap-2 text-base font-semibold text-on-dark">
+                    <Icon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-muted-on-dark">{item.description}</p>
+                </StaggerItem>
+              )
+            })}
+          </StaggerContainer>
+
+          <FadeIn className="mt-12 rounded-2xl border border-primary/30 bg-agua/10 p-6 sm:p-8">
+            <h3 className="mb-2 flex items-start gap-2 text-lg font-semibold text-on-dark">
+              <FlaskConical className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
+              {incentives.highlight.title}
+            </h3>
+            <p className="text-sm leading-relaxed text-muted-on-dark">
+              {incentives.highlight.description}
+            </p>
+
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
+              {incentives.highlight.rates.map((rate) => (
+                <li
+                  key={rate.label}
+                  className="flex flex-col items-center rounded-xl bg-background/60 px-4 py-6 text-center tabular-nums"
+                >
+                  <p className="flex-1 text-sm text-on-dark">{rate.label}</p>
+                  <p className="mt-3 text-4xl font-bold text-primary">{rate.canarias}</p>
+                  <p className="mt-1 text-sm text-muted-on-dark">Régimen general: {rate.general}</p>
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
         </SectionShell>
       </section>
 

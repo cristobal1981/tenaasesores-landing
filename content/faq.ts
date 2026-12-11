@@ -87,7 +87,7 @@ export const faqSections: readonly FaqSection[] = [
       {
         question: "¿Tengo que declarar IGIC aunque facture poco?",
         answer:
-          "Si eres autónomo y tu volumen de operaciones no supera los 50.000€ al año, puedes estar exento por la franquicia del minorista. Si lo superas, el modelo 420 se presenta cada trimestre, sin importar cuánto factures.",
+          "Si eres autónomo y tu volumen de operaciones del año anterior no superó los 50.000€, puede que te corresponda el REPEP, que deja tus operaciones exentas de IGIC. Si no estás en él, tienes que presentar el IGIC aunque factures poco.",
       },
       {
         question: "¿Puede beneficiarse mi empresa de la ZEC?",
