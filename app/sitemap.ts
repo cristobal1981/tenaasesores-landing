@@ -17,9 +17,9 @@ const lastModified: Record<(typeof indexablePaths)[number], string> = {
   "/asesoria-contable-tenerife": "2026-12-11",
   "/faq": "2026-12-11",
   "/contacto": "2026-11-16",
-  "/aviso-legal": "2026-11-16",
-  "/privacidad": "2026-11-16",
-  "/cookies": "2026-06-24",
+  "/aviso-legal": "2026-12-14",
+  "/privacidad": "2026-12-14",
+  "/cookies": "2026-12-14",
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {

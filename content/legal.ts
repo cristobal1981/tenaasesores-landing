@@ -6,7 +6,7 @@ import { webIssueMailtoStorageKey } from "@/lib/web-issue/build-mailto"
 
 export const legalEntity = {
   tradeName: "Tenaasesores",
-  businessName: "Tena Asesores y Abogados, S.L.P",
+  businessName: "Tena Asesores y Abogados, S.L.",
   nif: "B76647148",
   address:
     "Calle El Toscal, nº 29, 1º pta 7, Los Realejos, Santa Cruz de Tenerife",
@@ -19,7 +19,7 @@ export const legalEntity = {
   email: site.email,
   phone: site.phone.display,
   website: site.url,
-  lastUpdated: "2026-06-24",
+  lastUpdated: "2026-12-14",
 } as const
 
 export type LegalPageSlug = keyof typeof legalPages
