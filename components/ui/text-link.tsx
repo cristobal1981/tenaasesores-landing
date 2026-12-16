@@ -11,7 +11,13 @@ const simpleLinkClassName =
   "underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
 
 const iconLinkClassName =
-  "inline-flex items-center gap-1 text-primary underline-offset-4 transition-colors hover:text-on-dark hover:underline focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+  "inline-flex items-center gap-1 underline-offset-4 transition-colors hover:underline focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+
+// El color depende del fondo: el verde syntia y el blanco no se leen sobre las secciones claras.
+const iconLinkToneClassName = {
+  dark: "text-primary hover:text-on-dark",
+  light: "text-accent-on-light hover:text-on-light",
+}
 
 type TextLinkProps = {
   href: string
@@ -39,14 +45,17 @@ export function TextLink({ href, children, className }: TextLinkProps) {
   )
 }
 
-type TextLinkWithIconProps = TextLinkProps
+type TextLinkWithIconProps = TextLinkProps & {
+  /** Fondo sobre el que va el enlace. */
+  tone?: keyof typeof iconLinkToneClassName
+}
 
-/** Enlace con flecha: verde syntia por defecto, blanco + subrayado al hover.
+/** Enlace con flecha: verde y subrayado al hover, con colores según el fondo (`tone`).
  * Flecha diagonal si el enlace es externo, flecha recta si es interno. */
-export function TextLinkWithIcon({ href, children, className }: TextLinkWithIconProps) {
+export function TextLinkWithIcon({ href, children, className, tone = "dark" }: TextLinkWithIconProps) {
   const external = isExternalHref(href)
   const Icon = external ? ArrowUpRight : ArrowRight
-  const linkClassName = cn(iconLinkClassName, className)
+  const linkClassName = cn(iconLinkClassName, iconLinkToneClassName[tone], className)
 
   if (external) {
     return (

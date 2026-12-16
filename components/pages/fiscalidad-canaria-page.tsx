@@ -165,7 +165,7 @@ export function FiscalidadCanariaPage() {
           <FaqAccordionList items={fiscalFaqSection.items} sectionLabel={fiscalFaqSection.title} />
 
           <div className="mt-10 text-center">
-            <TextLinkWithIcon href="/faq#servicios">
+            <TextLinkWithIcon href="/faq#servicios" tone="light">
               Ver todas las preguntas frecuentes
             </TextLinkWithIcon>
           </div>

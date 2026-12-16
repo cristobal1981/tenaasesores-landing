@@ -140,7 +140,7 @@ export function AsesoriaContableTenerifePage() {
           <FaqAccordionList items={zonaFaqSection.items} sectionLabel={zonaFaqSection.title} />
 
           <div className="mt-10 text-center">
-            <TextLinkWithIcon href="/faq#equipo">Ver todas las preguntas frecuentes</TextLinkWithIcon>
+            <TextLinkWithIcon href="/faq#equipo" tone="light">Ver todas las preguntas frecuentes</TextLinkWithIcon>
           </div>
         </SectionShell>
       </section>

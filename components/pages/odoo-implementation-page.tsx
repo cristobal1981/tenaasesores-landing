@@ -108,7 +108,7 @@ export function OdooImplementationPage() {
           <FaqAccordionList items={odooFaqSection.items} sectionLabel={odooFaqSection.title} />
 
           <div className="mt-10 text-center">
-            <TextLinkWithIcon href="/faq#odoo">
+            <TextLinkWithIcon href="/faq#odoo" tone="light">
               Ver todas las preguntas frecuentes
             </TextLinkWithIcon>
           </div>

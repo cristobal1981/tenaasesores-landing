@@ -155,7 +155,7 @@ export function PlanYear({ support }: PlanYearProps) {
 
           <div className="mt-6 flex flex-wrap justify-center gap-x-8 text-sm [&_a]:min-h-11 [&_a]:text-agua [&_a:hover]:text-on-light">
             {support.links.map((link) => (
-              <TextLinkWithIcon key={link.href} href={link.href} className="font-semibold">
+              <TextLinkWithIcon key={link.href} href={link.href} tone="light" className="font-semibold">
                 {link.label}
               </TextLinkWithIcon>
             ))}
