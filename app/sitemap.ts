@@ -9,7 +9,7 @@ import { site } from "@/content/site"
 const lastModified: Record<(typeof indexablePaths)[number], string> = {
   "": "2026-12-11",
   "/servicios": "2026-12-11",
-  "/fiscalidad-canaria": "2026-12-11",
+  "/fiscalidad-canaria": "2026-12-16",
   "/implementacion-odoo": "2026-09-01",
   "/plan-autonomos": "2026-12-11",
   "/plan-empresas": "2026-12-11",

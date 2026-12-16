@@ -5,9 +5,11 @@ import { CtaBrisaBand } from "@/components/landing/cta-brisa-band"
 import { DarkPageHero } from "@/components/layout/dark-page-hero"
 import { FaqAccordionList } from "@/components/faq/faq-accordion-list"
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations"
+import { CoverageDispatchMap } from "@/components/pages/coverage-dispatch-map"
 import { MarketingSectionHeading } from "@/components/layout/marketing-section-heading"
 import { SectionShell } from "@/components/layout/section-shell"
 import { TextLinkWithIcon } from "@/components/ui/text-link"
+import { canariasMap } from "@/content/canarias-map"
 import { fiscalidadCanaria } from "@/content/fiscalidad-canaria"
 import { faqSections } from "@/content/faq"
 
@@ -40,7 +42,7 @@ export function FiscalidadCanariaPage() {
           }}
         />
         <SectionShell className="relative">
-          <FadeIn className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <FadeIn className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:items-center lg:gap-10 xl:gap-12">
             <MarketingSectionHeading
               badge={intro.badge}
               title={intro.title}
@@ -49,26 +51,21 @@ export function FiscalidadCanariaPage() {
               size="compact"
               className="max-w-xl"
             />
-
-            <div className="overflow-hidden rounded-2xl border border-agua/30">
-              <iframe
-                src="https://www.google.com/maps?q=Islas+Canarias&t=h&output=embed"
-                title="Mapa de las Islas Canarias"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-72 w-full lg:h-96"
-              />
+            {/* En móvil el mapa va primero: separa la cabecera de este texto, que tienen la misma estructura. */}
+            <div className="order-first lg:order-none">
+              <CoverageDispatchMap map={canariasMap} />
             </div>
           </FadeIn>
         </SectionShell>
       </section>
 
-      <section className="border-t border-agua/30 bg-background py-16 md:py-24">
+      <section className="border-t border-on-light/10 bg-surface-light py-16 md:py-24">
         <SectionShell>
           <MarketingSectionHeading
             badge={topics.badge}
             title={topics.title}
             size="compact"
+            tone="light"
             className="mb-14 max-w-3xl"
           />
 
@@ -80,11 +77,11 @@ export function FiscalidadCanariaPage() {
               const Icon = topicIcons[index]
               return (
                 <StaggerItem key={topic.title}>
-                  <h3 className="mb-2 flex items-start gap-2 text-base font-semibold text-on-dark">
-                    <Icon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                  <h3 className="mb-2 flex items-start gap-2 text-base font-semibold text-on-light">
+                    <Icon className="mt-0.5 size-4 shrink-0 text-accent-on-light" aria-hidden />
                     {topic.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-muted-on-dark">
+                  <p className="text-sm leading-relaxed text-on-light-muted">
                     {topic.description}
                   </p>
                 </StaggerItem>
@@ -113,9 +110,18 @@ export function FiscalidadCanariaPage() {
                 <StaggerItem key={item.title}>
                   <h3 className="mb-2 flex items-start gap-2 text-base font-semibold text-on-dark">
                     <Icon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                    {item.title}
+                    <span>
+                      {item.title}
+                      {"note" in item ? <span className="text-primary">*</span> : null}
+                    </span>
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-on-dark">{item.description}</p>
+                  {"note" in item ? (
+                    <p className="mt-2 text-xs text-muted-on-dark">
+                      <span className="text-primary">*</span>
+                      {item.note}
+                    </p>
+                  ) : null}
                 </StaggerItem>
               )
             })}

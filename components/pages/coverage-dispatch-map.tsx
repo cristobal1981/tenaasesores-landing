@@ -2,15 +2,7 @@
 
 import { useState } from "react"
 import { cn } from "@/lib/utils"
-import {
-  VIEW_H,
-  VIEW_W,
-  canariasInset,
-  canariasPath,
-  coverageMapOrigin,
-  coverageMapRoutes,
-  mainlandPath,
-} from "@/content/coverage-map"
+import { coverageMap, type DispatchMapData } from "@/content/coverage-map"
 
 function bezierPath(x0: number, y0: number, x2: number, y2: number, bow = 0.22) {
   const mx = (x0 + x2) / 2
@@ -20,69 +12,56 @@ function bezierPath(x0: number, y0: number, x2: number, y2: number, bow = 0.22) 
   return `M${x0},${y0} Q${mx},${cy} ${x2},${y2}`
 }
 
-// Las Palmas cae pegada a Tenerife en el recuadro de Canarias — su etiqueta se
-// desplaza a la derecha para no solapar con la de origen. El resto usa la
-// posición por defecto (centrada, encima del nodo).
-const LABEL_OFFSETS: Record<string, { dx: number; dy: number; anchor: "start" | "middle" | "end" }> = {
-  "Las Palmas": { dx: 12, dy: 4, anchor: "start" },
-  "La Palma": { dx: 0, dy: -12, anchor: "middle" },
-  Lanzarote: { dx: -8, dy: -8, anchor: "end" },
-}
-const DEFAULT_LABEL_OFFSET = { dx: 0, dy: -12, anchor: "middle" as const }
-
 // Sentinel para "se está pasando el ratón por el origen": todas las rutas se
 // activan a la vez, como si Tenerife estuviera emitiendo hacia todas partes.
 const HUB_HOVER = "*"
 
 type CoverageDispatchMapProps = {
+  map?: DispatchMapData
   /** Desactívalo en usos pequeños (p. ej. una tarjeta teaser): a menos escala
    * el texto deja de ser legible antes de que la media query sm: lo oculte. */
   showLabels?: boolean
 }
 
-export function CoverageDispatchMap({ showLabels = true }: CoverageDispatchMapProps) {
+export function CoverageDispatchMap({ map = coverageMap, showLabels = true }: CoverageDispatchMapProps) {
+  const { origin, labelsOnMobile } = map
+  const nameSize = labelsOnMobile ? "text-[26px] sm:text-[17px] lg:text-[22px] xl:text-[17px]" : "hidden text-[13px] sm:block"
   const originLabelId = "coverage-map-origin"
   const [hovered, setHovered] = useState<string | null>(null)
 
   return (
-    <div className="relative aspect-[900/560] w-full">
+    <div className="relative w-full" style={{ aspectRatio: `${map.width} / ${map.height}` }}>
       <svg
-        viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+        viewBox={`0 0 ${map.width} ${map.height}`}
         preserveAspectRatio="xMidYMid meet"
         className="h-full w-full"
         aria-hidden={!showLabels}
       >
         <g aria-hidden>
-          <path
-            d={mainlandPath}
-            className="fill-agua/10 stroke-agua/40 transition-colors duration-300 group-hover:stroke-primary"
-            strokeWidth={1}
-          />
-          <path
-            d={canariasPath}
-            className="fill-agua/10 stroke-agua/40 transition-colors duration-300 group-hover:stroke-primary"
-            strokeWidth={1}
-          />
-          <rect
-            x={canariasInset.x}
-            y={canariasInset.y}
-            width={canariasInset.width}
-            height={canariasInset.height}
-            rx={4}
-            fill="none"
-            className="stroke-agua/25"
-            strokeWidth={1}
-          />
+          {map.paths.map((path) => (
+            <path
+              key={path}
+              d={path}
+              className={cn(
+                "transition-colors duration-300 group-hover:stroke-primary",
+                map.strongOutlines ? "fill-agua/30 stroke-agua" : "fill-agua/10 stroke-agua/40"
+              )}
+              strokeWidth={1}
+            />
+          ))}
+          {map.inset ? (
+            <rect {...map.inset} rx={4} fill="none" className="stroke-agua/25" strokeWidth={1} />
+          ) : null}
         </g>
 
         <g aria-hidden>
-          {coverageMapRoutes.map((route) => {
+          {map.routes.map((route) => {
             const isActive = hovered === route.name || hovered === HUB_HOVER
             const isDimmed = hovered !== null && !isActive
             return (
               <path
                 key={route.name}
-                d={bezierPath(coverageMapOrigin.x, coverageMapOrigin.y, route.x, route.y)}
+                d={bezierPath(origin.x, origin.y, route.x, route.y)}
                 fill="none"
                 className={cn(
                   "route-line transition-colors duration-300",
@@ -95,8 +74,7 @@ export function CoverageDispatchMap({ showLabels = true }: CoverageDispatchMapPr
           })}
         </g>
 
-        {coverageMapRoutes.map((route) => {
-          const { dx, dy, anchor } = LABEL_OFFSETS[route.name] ?? DEFAULT_LABEL_OFFSET
+        {map.routes.map((route) => {
           const isActive = hovered === route.name
           return (
             <g
@@ -120,11 +98,12 @@ export function CoverageDispatchMap({ showLabels = true }: CoverageDispatchMapPr
               <circle cx={route.x} cy={route.y} r={3.5} className="fill-primary" />
               {showLabels ? (
                 <text
-                  x={route.x + dx}
-                  y={route.y + dy}
-                  textAnchor={anchor}
+                  x={route.label.x}
+                  y={route.label.y}
+                  textAnchor={route.label.anchor}
                   className={cn(
-                    "hidden text-[13px] tracking-wide transition-colors duration-300 sm:block",
+                    nameSize,
+                    "tracking-wide transition-colors duration-300",
                     isActive ? "fill-on-dark font-semibold" : "fill-muted-on-dark font-medium"
                   )}
                 >
@@ -135,45 +114,62 @@ export function CoverageDispatchMap({ showLabels = true }: CoverageDispatchMapPr
           )
         })}
 
+        {showLabels
+          ? map.places?.map((place) => (
+              <text
+                key={place.name}
+                x={place.x}
+                y={place.y}
+                textAnchor={place.anchor}
+                className={cn(nameSize, "fill-muted-on-dark font-medium tracking-wide")}
+              >
+                {place.name}
+              </text>
+            ))
+          : null}
+
         <g
           aria-labelledby={showLabels ? originLabelId : undefined}
           className="cursor-crosshair"
           onMouseEnter={() => setHovered(HUB_HOVER)}
           onMouseLeave={() => setHovered(null)}
         >
-          <circle cx={coverageMapOrigin.x} cy={coverageMapOrigin.y} r={14} fill="transparent" />
+          <circle cx={origin.x} cy={origin.y} r={14} fill="transparent" />
           <circle
-            cx={coverageMapOrigin.x}
-            cy={coverageMapOrigin.y}
+            cx={origin.x}
+            cy={origin.y}
             r={9}
             className="fill-primary/25 animate-ping"
             style={{ transformBox: "fill-box", transformOrigin: "center" }}
           />
           <circle
-            cx={coverageMapOrigin.x}
-            cy={coverageMapOrigin.y}
+            cx={origin.x}
+            cy={origin.y}
             r={5}
             className="fill-none stroke-on-dark/40"
             strokeWidth={1.5}
           />
-          <circle cx={coverageMapOrigin.x} cy={coverageMapOrigin.y} r={5} className="fill-primary" />
+          <circle cx={origin.x} cy={origin.y} r={5} className="fill-primary" />
           {showLabels ? (
             <text
               id={originLabelId}
-              x={coverageMapOrigin.x - 10}
-              y={coverageMapOrigin.y + 12}
-              textAnchor="end"
-              className="fill-on-dark text-[13px] font-semibold tracking-wide sm:text-[14px]"
+              x={origin.label.x}
+              y={origin.label.y}
+              textAnchor={origin.label.anchor}
+              className={cn(
+                "fill-on-dark font-semibold tracking-wide",
+                labelsOnMobile ? "text-[28px] sm:text-[18px] lg:text-[23px] xl:text-[18px]" : "text-[13px] sm:text-[14px]"
+              )}
             >
-              {coverageMapOrigin.name}
+              {origin.name}
             </text>
           ) : null}
         </g>
       </svg>
 
-      {showLabels ? (
+      {showLabels && map.mobileCaption ? (
         <p className="mt-4 text-center text-xs text-muted-on-dark sm:hidden">
-          Cada trazo representa una gestión resuelta a distancia, en las provincias donde ya trabajamos.
+          {map.mobileCaption}
         </p>
       ) : null}
     </div>

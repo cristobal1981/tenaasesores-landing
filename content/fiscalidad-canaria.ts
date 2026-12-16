@@ -47,6 +47,7 @@ export const fiscalidadCanaria = {
     items: [
       {
         title: "ZEC: Impuesto de Sociedades al 4%",
+        note: "Para sociedades de nueva constitución.",
         description:
           "Si tu empresa invierte al menos 100.000€ en Tenerife o Gran Canaria (50.000€ en el resto de islas) y crea 5 puestos de trabajo (3 en el resto de islas), puede tributar al 4% en vez del 25% general. Te orientamos sobre si tu actividad encaja.",
       },
